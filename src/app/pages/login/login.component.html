@@ -1,0 +1,115 @@
+<mat-tab-group>
+    <mat-tab label="Log In">
+        <div class="mainCard">
+            <mat-card>
+                <mat-card-content>
+                    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                        <h2>Log In</h2>
+
+                        @if(error){
+                        <mat-error>
+                            {{ error }}
+                        </mat-error>
+                        }
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Email</mat-label>
+                            <input matInput placeholder="Email" formControlName="email" type="email" required>
+                            @if(loginForm.get('email')?.hasError('required')){
+                            <mat-error>Please provide an email
+                                address</mat-error>
+                            }
+                            @if(loginForm.get('email')?.hasError('email')){
+                            <mat-error>Enter a valid email</mat-error>
+                            }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Password</mat-label>
+                            <input matInput placeholder="Password" formControlName="password" type="password" required>
+                            @if(loginForm.get('password')?.hasError('required')){
+                            <mat-error>Please provide a
+                                password</mat-error>
+                            }
+                            @if(loginForm.get('password')?.hasError('minlength')){
+                            <mat-error>Password must be at
+                                least 6 characters</mat-error>
+                            }
+                        </mat-form-field>
+
+                        <button mat-raised-button color="primary" type="submit"
+                            [disabled]="loginForm.invalid">Login</button>
+                    </form>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </mat-tab>
+
+    <mat-tab label="Sign Up">
+        <div class="mainCard">
+            <mat-card>
+                <mat-card-content>
+                    <form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+                        <h2>Sign Up</h2>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Firstname</mat-label>
+                            <input matInput placeholder="Firstname" formControlName="firstname" type="text" required>
+                            @if(signUpForm.get('firstname')?.hasError('required')){
+                            <mat-error>Please provide a firstname</mat-error>
+                            }
+                            @if(signUpForm.get('firstname')?.hasError('minlength')){
+                            <mat-error>Firstname must be at least 2 characters</mat-error>
+                            }
+                            @if(signUpForm.get('firstname')?.hasError('maxlength')){
+                            <mat-error>Firstname must be most 25 characters</mat-error>
+                            }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Lastname</mat-label>
+                            <input matInput placeholder="Lastname" formControlName="lastname" type="text" required>
+                            @if(signUpForm.get('lastname')?.hasError('required')){
+                            <mat-error>Please provide a lastname</mat-error>
+                            }
+                            @if(signUpForm.get('lastname')?.hasError('minlength')){
+                            <mat-error>Lastname must be at least 2 characters</mat-error>
+                            }
+                            @if(signUpForm.get('lastname')?.hasError('maxlength')){
+                            <mat-error>Lastname must be most 25 characters</mat-error>
+                            }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Email</mat-label>
+                            <input matInput placeholder="Email" formControlName="email" type="email" required>
+                            @if(signUpForm.get('email')?.hasError('required')){
+                            <mat-error>Please provide an email
+                                address</mat-error>
+                            }
+                            @if(signUpForm.get('email')?.hasError('email')){
+                            <mat-error>Enter a valid
+                                email</mat-error>
+                            }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Password</mat-label>
+                            <input matInput placeholder="Password" formControlName="password" type="password" required>
+                            @if(signUpForm.get('password')?.hasError('required')){
+                            <mat-error>Please provide a
+                                password</mat-error>
+                            }
+                            @if(signUpForm.get('password')?.hasError('minlength')){
+                            <mat-error>Password must be at
+                                least 6 characters</mat-error>
+                            }
+                        </mat-form-field>
+                        <button mat-raised-button color="primary" type="submit" [disabled]="signUpForm.invalid">Sign
+                            Up</button>
+                    </form>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </mat-tab>
+</mat-tab-group>

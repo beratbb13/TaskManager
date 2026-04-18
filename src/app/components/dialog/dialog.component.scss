@@ -1,0 +1,48 @@
+mat-dialog-content {
+    display: flex;
+    flex-direction: column;
+    /* Stack elements vertically */
+    justify-content: flex-start;
+    /* Align items at the start */
+
+    .assignee,
+    .new-assignee,
+    .subject,
+    .description {
+        width: 100%;
+        /* Full width */
+        margin-bottom: 1em;
+        /* Space between form fields */
+    }
+
+    .priority-status-container {
+        display: flex;
+        gap: 1em;
+        /* Space between priority and status */
+        width: 100%;
+        /* Full width */
+    }
+
+    .priority,
+    .status {
+        flex: 1;
+        /* Flex grow to fill space equally */
+    }
+
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #007aff;
+        border-radius: 4px;
+
+        &:hover {
+            background: #0056b3;
+        }
+    }
+}

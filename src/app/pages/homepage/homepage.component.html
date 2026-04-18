@@ -1,0 +1,269 @@
+<div class="overlay" *ngIf="isLoading"></div>
+<div class="spinner-container" *ngIf="isLoading">
+    <mat-spinner class="spinner"></mat-spinner>
+</div>
+
+<app-header (radioButtonsEvent)="filterByRadios($event)" (searchBarEvent)="filterBySearchBar($event)"
+    (taskData)="addTask($event)"></app-header>
+<mat-grid-list cols="3" rowHeight="2:1">
+    <mat-grid-tile colspan="2" class="first-col">
+        <ul class="list-group task">
+            @for(task of filteredTasks; track task) {
+            <div class="email-item" (click)="onTaskSelected(task)">
+                <div class="left-section">
+                    <span class="status-icon"></span>
+                </div>
+                <div class="main-content">
+                    <p class="assignee">{{task.subject}}</p>
+                    <p class="preview">{{task.description}}</p>
+                </div>
+                <div class="right-section">
+                    <p class="subject">{{task.assignee}}</p>
+                    <p class="date">{{ task.createddate | date:'short' }} </p>
+                </div>
+            </div>
+            }
+        </ul>
+    </mat-grid-tile>
+    <!--<mat-grid-tile class="second-col">
+        <mat-tab-group>
+            <mat-tab label="Preview">
+                <mat-card class="task-details-card" style="margin-top: 0;">
+                    <form [formGroup]="taskForm">
+                        <mat-card-header>
+                            <div style="display: flex; flex-direction: column; width: 100%;">
+                                <mat-form-field appearance="fill" class="full-width">
+                                    <mat-label>Subject</mat-label>
+                                    <input matInput placeholder="Enter subject" formControlName="subject">
+                                </mat-form-field>
+
+                                <mat-form-field appearance="fill" class="full-width">
+                                    <mat-label>Assignee</mat-label>
+                                    <input matInput placeholder="Enter assignee" formControlName="assignee">
+                                </mat-form-field>
+                            </div>
+                        </mat-card-header>
+                        <mat-divider></mat-divider>
+                        <mat-card-content>
+
+                            <div class="priority-status-container">
+                                <mat-form-field class="priority">
+                                    <mat-label>Priority</mat-label>
+                                    <mat-select formControlName="priority">
+                                        @for(priority of priorities; track priority){
+                                        <mat-option [value]=" priority.id">
+                                            {{ priority.name }}
+                                        </mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="status">
+                                    <mat-label>Status</mat-label>
+                                    <mat-select formControlName="status">
+                                        @for(statu of status; track statu){
+                                        <mat-option [value]="statu.id">
+                                            {{ statu.name }}
+                                        </mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+
+                            <mat-divider></mat-divider>
+                            <mat-form-field appearance="fill" class="full-width">
+                                <mat-label>Description</mat-label>
+                                <textarea matInput placeholder="Enter task description..." formControlName="description"
+                                    rows="5"></textarea>
+                            </mat-form-field>
+                        </mat-card-content>
+                    </form>
+                    <mat-card-actions>
+                        <button mat-raised-button color="primary" (click)="saveTask()"
+                            [disabled]="taskForm.invalid">Save</button>
+                        <button mat-button (click)="cancelEdit()">Cancel</button>
+                    </mat-card-actions>
+                </mat-card>
+            </mat-tab>
+            <mat-tab label="Messages" class="messages" [disabled]="!selectedTask">
+                <ul class="list-group message">
+                    @for(message of selectedTaskMessageArray; track message){
+                    <div class="email-item" (click)="showMessageDetailDialog(message)">
+                        <div class="left-section">
+                            <span class="status-icon"></span>
+                        </div>
+                        <div class="main-content">
+                            <p class="assignee">{{message.creator}}</p>
+                            <p class="preview_2">{{message.message}}</p>
+                        </div>
+                        <div class="right-section">
+                            <p class="date">{{message.createddate | date:'shortTime'}}</p>
+                        </div>
+                    </div>
+
+                    <ul class="list-group message">
+                        @for(message_ of message.taskMessageResponse; track message_){
+                        <div class="email-item_2" (click)="showMessageDetailDialog(message_)">
+                            <div class="left-section">
+                                <span class="status-icon"></span>
+                            </div>
+                            <div class="main-content">
+                                <p class="assignee">{{message_.creator}}</p>
+                                <p class="preview_2">{{message_.message}}</p>
+                            </div>
+                            <div class="right-section">
+                                <p class="date">{{message_.createddate | date:'shortTime'}}</p>
+                            </div>
+                        </div>
+                        }
+                    </ul>
+                    }
+                </ul>
+                <span class="buttonArea">
+                    <button mat-raised-button color="primary" (click)="openAddMessageForm()">+</button>
+                </span>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-grid-tile>-->
+
+    <mat-grid-tile colspan="1" class="second-col">
+        <mat-tab-group>
+            <mat-tab label="Preview">
+                <mat-card class="task-details-card" style="margin-top: 0;">
+                    <form [formGroup]="taskForm">
+                        <mat-card-header>
+                            <div style="display: flex; flex-direction: column; width: 100%;">
+                                <mat-form-field appearance="fill" class="full-width">
+                                    <mat-label>Subject</mat-label>
+                                    <input matInput placeholder="Enter subject" formControlName="subject">
+                                </mat-form-field>
+
+                                <mat-form-field appearance="fill" class="full-width">
+                                    <mat-label>Assignee</mat-label>
+                                    <!--<input matInput placeholder="Enter assignee" formControlName="assignee">-->
+                                    <input matInput type="text" placeholder="Pick one" aria-label="Number"
+                                        formControlName="assignee" [matAutocomplete]="auto" tabindex="-1">
+                                    <mat-autocomplete #auto="matAutocomplete">
+                                        @for (user of users; track user) {
+                                        <mat-option [value]="user">{{user}}</mat-option>
+                                        }
+                                    </mat-autocomplete>
+                                </mat-form-field>
+                            </div>
+                        </mat-card-header>
+                        <mat-divider></mat-divider>
+                        <mat-card-content>
+
+                            <div class="priority-status-container">
+                                <mat-form-field class="priority">
+                                    <mat-label>Priority</mat-label>
+                                    <mat-select formControlName="priority">
+                                        @for(priority of priorities; track priority){
+                                        <mat-option [value]=" priority.id">
+                                            {{ priority.name }}
+                                        </mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+
+                                <mat-form-field class="status">
+                                    <mat-label>Status</mat-label>
+                                    <mat-select formControlName="status">
+                                        @for(statu of status; track statu){
+                                        <mat-option [value]="statu.id">
+                                            {{ statu.name }}
+                                        </mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+
+                            <mat-divider></mat-divider>
+                            <mat-form-field appearance="fill" class="full-width">
+                                <mat-label>Description</mat-label>
+                                <textarea matInput placeholder="Enter task description..." formControlName="description"
+                                    rows="5"></textarea>
+                            </mat-form-field>
+                        </mat-card-content>
+                    </form>
+                    <mat-card-actions>
+                        <button mat-raised-button color="primary" (click)="saveTask()"
+                            [disabled]="taskForm.invalid">Save</button>
+                        <button mat-button (click)="cancelEdit()">Cancel</button>
+                    </mat-card-actions>
+                </mat-card>
+            </mat-tab>
+            <mat-tab label="Messages" class="messages" [disabled]="!selectedTask">
+                <cdk-accordion class="list-group message">
+                    @for(message of selectedTaskMessageArray; let index = $index; track index + '-' + message;){
+                    <cdk-accordion-item class="email-item" (click)="showMessageDetailDialog($event, message)">
+                        <!--[ngStyle]="{'background-color': (message.message_type == 1) ? '#00FFFF' : ((message.message_type == 2) ? '#FFD700' : (((message.message_type == 3) ? '#FB607F' : '#50C878' )))}"-->
+                        <cdk-accordion-item #accordionItem="cdkAccordionItem" class="example-accordion-item"
+                            role="button" tabindex="0" [attr.id]="'accordion-header-' + index"
+                            [attr.aria-expanded]="accordionItem.expanded"
+                            [attr.aria-controls]="'accordion-body-' + index">
+                            <div class="example-accordion-item-header">
+                                <div class="left-section">
+                                    <span class="status-icon"></span>
+                                </div>
+                                <div class="main-content">
+                                    <p class="assignee">{{message.creator}}</p>
+                                    <p class="preview_2">{{message.message}}</p>
+                                </div>
+                                <div class="right-section"
+                                    style="display: flex; flex-direction: column; align-items: flex-end;">
+                                    <p class="date">{{message.createddate | date:'short'}}</p>
+                                    @if(message.taskMessageResponse && message.taskMessageResponse.length > 0){
+                                    <button mat-icon-button
+                                        aria-label="Example icon button with a vertical three dot icon"
+                                        class="expandButton" (click)="onExpandButtonClick($event, accordionItem)">
+                                        <mat-icon>^</mat-icon>
+                                    </button>
+                                    }
+                                </div>
+                            </div>
+                            @if(message.taskMessageResponse && message.taskMessageResponse.length > 0){
+                            <div class="example-accordion-item-body" role="region"
+                                [style.display]="accordionItem.expanded ? '' : 'none'"
+                                [attr.id]="'accordion-body-' + index"
+                                [attr.aria-labelledby]="'accordion-header-' + index">
+                                <cdk-accordion class="list-group message">
+                                    @for(message_ of message.taskMessageResponse; track message_){
+                                    <cdk-accordion-item #accordionItem="cdkAccordionItem" class="example-accordion-item"
+                                        role="button" tabindex="0" [attr.id]="'accordion-header-' + index"
+                                        [attr.aria-expanded]="accordionItem.expanded"
+                                        [attr.aria-controls]="'accordion-body-' + index">
+                                        <div class="example-accordion-item-header">
+                                            <div class="email-item_2"
+                                                style="padding: 0px !important; margin: 0.2em 0em 0em 0em !important;"
+                                                (click)="showMessageDetailDialog($event, message_)">
+                                                <!--[ngStyle]="{'background-color': (message.message_type == 1) ? '#00FFFF' : ((message.message_type == 2) ? '#FFD700' : (((message.message_type == 3) ? '#FB607F' : '#50C878' )))}"-->
+                                                <div class="left-section">
+                                                    <span class="status-icon"></span>
+                                                </div>
+                                                <div class="main-content">
+                                                    <p class="assignee">{{message_.creator}}</p>
+                                                    <p class="preview_2">{{message_.message}}</p>
+                                                </div>
+                                                <div class="right-section">
+                                                    <p class="date">{{message_.createddate | date:'shortTime'}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </cdk-accordion-item>
+                                    }
+                                </cdk-accordion>
+                            </div>
+                            }
+                        </cdk-accordion-item>
+                    </cdk-accordion-item>
+                    }
+                </cdk-accordion>
+                <span class="buttonArea">
+                    <button mat-raised-button color="primary" (click)="openAddMessageForm()">+</button>
+                </span>
+            </mat-tab>
+        </mat-tab-group>
+    </mat-grid-tile>
+
+</mat-grid-list>

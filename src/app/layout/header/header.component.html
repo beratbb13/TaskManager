@@ -1,0 +1,25 @@
+<div class="header">
+    <div class="radio-buttons">
+        <label>
+            <input type="radio" value="1" [(ngModel)]="selectedRadioButton" (ngModelChange)="onRadioChange($event)">
+            <span>All</span>
+        </label>
+        <label>
+            <input type="radio" value="2" [(ngModel)]="selectedRadioButton" (ngModelChange)="onRadioChange($event)">
+            <span>Created by Me</span>
+        </label>
+        <label>
+            <input type="radio" value="3" [(ngModel)]="selectedRadioButton" (ngModelChange)="onRadioChange($event)">
+            <span>Assigned to Me</span>
+        </label>
+    </div>
+    <div class="search-bar">
+        <input type="text" [(ngModel)]="searchBar" (keydown)="onSearchBarChange($event)" placeholder="Search">
+        <button class="search-button" (click)="searchBarEmit()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="add-button" (click)="openDialog()">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </div>
+</div>

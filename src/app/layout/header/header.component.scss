@@ -1,0 +1,167 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.3em;
+    background-color: #f7f9fc;
+    border-bottom: 1px solid #e1e4e8;
+}
+
+.radio-buttons {
+    display: flex;
+    gap: 1em;
+}
+
+.radio-buttons label {
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+    color: #555;
+    cursor: pointer;
+}
+
+.radio-buttons input[type="radio"] {
+    display: none;
+}
+
+.radio-buttons input[type="radio"]+span {
+    position: relative;
+    padding-left: 25px;
+}
+
+.radio-buttons input[type="radio"]+span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #0078d4;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: background-color 0.3s;
+}
+
+.radio-buttons input[type="radio"]:checked+span::before {
+    background-color: #0078d4;
+}
+
+.radio-buttons input[type="radio"]:checked+span::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    background-color: #fff;
+    border-radius: 50%;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.search-bar input[type="text"] {
+    padding: 1em;
+    width: 200px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.search-bar input[type="text"]:focus {
+    border-color: #0078d4;
+}
+
+.search-button,
+.add-button {
+    padding: 10px;
+    background-color: #f1f1f1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-button:hover {
+    background-color: #ffca2c;
+}
+
+.add-button:hover {
+    background-color: #0078d4;
+    color: #fff;
+}
+
+.search-button i,
+.add-button i {
+    color: #555;
+    font-size: 16px;
+}
+
+.search-button:hover i {
+    color: #333;
+}
+
+.add-button:hover i {
+    color: #fff;
+}
+
+.addTaskModal {
+    display: none;
+}
+
+.addTaskModalButton:hover {
+    background-color: #ffc107 !important;
+    color: white;
+}
+
+.modal {
+    position: fixed;
+}
+
+.add-task .form-control {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+.form-group i,
+.task-row i {
+    color: #007bff;
+    font-size: 18px;
+}
+
+.form-group {
+    padding: 0.4em;
+    background-color: #f9f9fc;
+    border-radius: 8px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+    margin-bottom: 0.4em;
+}
+
+.task-info p {
+    font-size: 15px;
+    color: #555;
+    margin: 0;
+}
+
+.task-label {
+    font-weight: bold;
+    color: #333;
+    margin-right: 5px;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    /* Arkadaki gölge */
+    z-index: 10;
+    /* Modalın arkasında olmalı */
+}

@@ -1,0 +1,11 @@
+.snack-bar-container {
+    display: flex;
+    justify-content: space-between;
+
+    button {
+        color: white;
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+    }
+}

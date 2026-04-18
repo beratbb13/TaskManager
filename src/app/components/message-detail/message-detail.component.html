@@ -1,0 +1,148 @@
+<mat-card class="message-card">
+    <mat-card-header class="message-header">
+        <div class="message-avatar">
+            <mat-icon>account_circle</mat-icon>
+        </div>
+
+        <div class="message-info">
+            <mat-card-title>{{ data.creator }}</mat-card-title>
+            <mat-card-subtitle>{{ data.createddate | date: 'short' }}</mat-card-subtitle>
+        </div>
+        <div>
+            <mat-icon class="closeButton" (click)="close()">close</mat-icon>
+        </div>
+    </mat-card-header>
+
+    <mat-card-content class="message-content">
+        <div class="info">
+            <span class="message_type">
+                @switch (data.message_type) {
+                @case(1){
+                <mat-icon>info</mat-icon>
+                }
+                @case(2){
+                <mat-icon>warning</mat-icon>
+                }
+                @case(3){
+                <mat-icon>error_outline</mat-icon>
+                }
+                @case(4){
+                <mat-icon>done_all</mat-icon>
+                }
+                }
+            </span>
+            <span class="priority">
+                <div class="priority-bar">
+                    @for(i of [1, 2, 3, 4]; track i){
+                    <div class="bar-segment" [ngClass]="{'filled': i <= data.priority}">
+                    </div>
+                    }
+                </div>
+            </span>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="message">{{ data.message }}</div>
+        @if(data.attachment_url){
+        <ng-container>
+            <div class="attachments">
+                <h5>Attachments:</h5>
+                <div class="attachment">
+                    @switch (getAttachmentType(data.attachment_url)) {
+                    @case('image'){
+                    <span class="attachment_types">
+                        <mat-icon
+                            matTooltip="{{data.creator + ' uploaded the data on ' + (data.createddate | date: 'short') + '.'}}">image</mat-icon>
+                    </span>
+                    }
+                    @case('video'){
+                    <span class="attachment_types">
+                        <mat-icon
+                            matTooltip="{{data.creator + ' uploaded the data on ' + (data.createddate | date: 'short') + '.'}}">ondemand_video</mat-icon>
+                    </span>
+                    }
+                    @case('pdf'){
+                    <span class="attachment_types">
+                        <mat-icon
+                            matTooltip="{{data.creator + ' uploaded the data on ' + (data.createddate | date: 'short') + '.'}}">picture_as_pdf</mat-icon>
+                    </span>
+                    }
+                    @case('word'){
+                    <span class="attachment_types">
+                        <mat-icon
+                            matTooltip="{{data.creator + ' uploaded the data on ' + (data.createddate | date: 'short') + '.'}}">description</mat-icon>
+                    </span>
+                    }
+                    @case('excel'){
+                    <span class="attachment_types">
+                        <mat-icon
+                            matTooltip="{{data.creator + ' uploaded the data on ' + (data.createddate | date: 'short') + '.'}}">table_chart</mat-icon>
+                    </span>
+                    }
+                    }
+                    <span>{{
+                        data.attachment_name }}</span>
+                    <button class="downloadButton" mat-raised-button color="accent" (click)="downloadAttachment(data)">
+                        <mat-icon>cloud_download</mat-icon> Download
+                    </button>
+                </div>
+
+                @for(reply of data.taskMessageResponse; track reply;){
+                @if (reply.attachment_url) {
+                <div class="attachment">
+                    <ng-container [ngSwitch]="getAttachmentType(reply.attachment_url)">
+                        <span *ngSwitchCase="'image'" class="attachment_types">
+                            <mat-icon
+                                matTooltip="{{reply.creator + ' uploaded by ' + (reply.createddate | date: 'short') + '.'}}">image</mat-icon>
+                        </span>
+                        <span *ngSwitchCase="'video'" class="attachment_types">
+                            <mat-icon
+                                matTooltip="{{reply.creator + ' uploaded by ' + (reply.createddate | date: 'short') + '.'}}">ondemand_video</mat-icon>
+                        </span>
+                        <span *ngSwitchCase="'pdf'" class="attachment_types">
+                            <mat-icon
+                                matTooltip="{{reply.creator + ' uploaded by ' + (reply.createddate | date: 'short') + '.'}}">picture_as_pdf</mat-icon>
+                        </span>
+                        <span *ngSwitchCase="'word'" class="attachment_types">
+                            <mat-icon
+                                matTooltip="{{reply.creator + ' uploaded by ' + (reply.createddate | date: 'short') + '.'}}">description</mat-icon>
+                        </span>
+                        <span *ngSwitchCase="'excel'" class="attachment_types">
+                            <mat-icon
+                                matTooltip="{{reply.creator + ' uploaded by ' + (reply.createddate | date: 'short') + '.'}}">table_chart</mat-icon>
+                        </span>
+                    </ng-container>
+                    <span>{{
+                        reply.attachment_name }}</span>
+                    <button class="downloadButton" mat-raised-button color="accent" (click)="downloadAttachment(reply)">
+                        <mat-icon>cloud_download</mat-icon> Download
+                    </button>
+                </div>
+                }
+                }
+
+            </div>
+        </ng-container>
+        }
+
+        @if(data.taskMessageResponse && data.taskMessageResponse.length > 0){
+        <ng-container>
+            <div class="replies">
+                <h5 class="replyHeader">Replies:</h5>
+                <mat-divider></mat-divider>
+                @for(reply of data.taskMessageResponse; track reply){
+                <div (click)="showMessage(reply)">
+                    <div class="reply">
+                        <mat-icon>subdirectory_arrow_right</mat-icon>
+                        <div class="reply-info">
+                            <strong>{{ reply.creator }}</strong>
+                            <p>{{ reply.message }}</p>
+                        </div>
+                        <span class="reply-date">{{ reply.createddate | date: 'short' }}</span>
+                    </div>
+                </div>
+                }
+            </div>
+        </ng-container>
+        }
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>Add Task</h2>
+<mat-divider></mat-divider>
+<mat-dialog-content>
+    <form [formGroup]="messageForm" (ngSubmit)="onSubmit()">
+        <div class="priority-status-container">
+            <mat-form-field class="priority">
+                <mat-label>Priority</mat-label>
+                <mat-select formControlName="priority">
+                    @for(priority of priorities; track priority){
+                    <mat-option [value]="priority.level">
+                        {{ priority.name }}
+                    </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field class="priority">
+                <mat-label>Message Type</mat-label>
+                <mat-select formControlName="message_type">
+                    @for (message of message_types; track message) {
+                    <mat-option [value]="message.id">{{message.name}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+        <mat-form-field class="assignee">
+            <mat-label>Reply To</mat-label>
+            <mat-select formControlName="reply_to">
+                <mat-option [value]="null">
+                    None
+                </mat-option>
+                @for(message of messages; track message){
+                <mat-option [value]="message.id">
+                    {{ message.message }}
+                </mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field class="assignee">
+            <mat-label>Message Text</mat-label>
+            <textarea matInput formControlName="message"></textarea>
+        </mat-form-field>
+
+
+        <div class="priority-status-container">
+            <mat-form-field class="priority">
+                <mat-label>Attach Type</mat-label>
+                <mat-select formControlName="attach_type">
+                    <mat-option *ngFor="let attach of attach_types" [value]="attach.id">
+                        {{ attach.name }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <div class="priority">
+                <button type="button" mat-raised-button color="primary"
+                    [disabled]="!messageForm.get('attach_type')?.value" (click)="fileInput.click()">
+                    Choose File
+                </button>
+                <input hidden (change)="onFileSelected($event)" #fileInput type="file"
+                    [accept]="getAcceptedFormats()" />
+                <span class="file-name" *ngIf="selectedFile">{{ selectedFile.name }}</span>
+            </div>
+        </div>
+
+        <!--<div class="assignee attach-container">
+                <mat-label>Attach</mat-label>
+                <button type="button" mat-raised-button color="primary" (click)="fileInput.click()">Choose File</button>
+                <input hidden (change)="onFileSelected($event)" #fileInput type="file" accept=".jpg, .jpeg, .png, .pdf">
+                <span class="file-name" *ngIf="selectedFile">{{selectedFile.name}}</span>
+            </div>-->
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Cancel</button>
+    <button mat-button type="submit" [disabled]="messageForm.invalid" (click)="onSubmit()">Ok</button>
+</mat-dialog-actions>
